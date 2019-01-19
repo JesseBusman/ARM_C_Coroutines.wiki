@@ -12,12 +12,14 @@
 
 - Can be used as non-preemptive multithreading, step-by-step function execution, functional programming, or however you want to use it.
 
-- Sub-coroutine can yield value towards its parent coroutine's caller, instead of to its parent coroutine. This is not recommended because it's pretty much the definition of spaghetti code.
+- Sub-coroutine can yield value towards its parent coroutine's caller, instead of to its parent coroutine. This is not recommended because it's pretty much the definition of spaghetti code. Almost no other coroutine implementations have this option available.
 
 
 ## Disadvantages
 
 - Requires your system to have a `malloc` function that takes an `int` and returns a pointer.
+
+- Only tested on ARMv7 Thumb-2
 
 
 ## Speed
