@@ -21,6 +21,8 @@
 
 - Only tested on ARMv7 Thumb-2
 
+- You must manually configure stack size when starting a new coroutine
+
 
 ## Speed
 
