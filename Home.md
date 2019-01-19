@@ -52,3 +52,30 @@ The 4 functions implemented in ASM (CoInit, CoYield, CoRun and CoReturn) will pr
 | CoHasReturned | Coroutine*                                          |                       | bool              | Returns true if the given Coroutine* has called CoReturn(..) Returns true if the given Coroutine* has executed a return; statement Returns false otherwise  If CoHasReturned(..) returns true, you may call CoRun(..) on that coroutine. If CoHasReturned(..) returns false, you may not call CoRun(..) on that coroutine and you should call CoEnd(..) |
 | CoEnd         | Coroutine*                                          |                       |                   | Finalizes and de-allocates a coroutine that has returned.                                                                                                                                                                                                                                                                                               |
 | CoKill        | Coroutine*                                          |                       |                   | Same as CoEnd, but also works if the Coroutine* has not returned yet. This is useful if: - You don't need any more output from the coroutine, but the coroutine has not returned. - Your coroutine is in an infinite loop.  CoKill should not be used if your coroutine still owns allocated memory, other coroutines or other resources.               |
+
+
+## Memory layout
+
+```
+Main stack:
+____________________
+|  saved           | <----\
+|  r4-r12, lr, pc  |       |
+|------------------|       |
+| coroutine caller |       |         Coroutine object:
+| local variables  |       |       ____________________
+| Coroutine* gen;  | ------|--->   |  coroutine SP    | -----\
+|                  |       |       |------------------|      |
+|                  |        \ -----|   caller SP      |      |
+                                   |------------------|      |
+                                   |     unused       |      |
+                                   |    coroutine     |      |
+                                   |   stack space    |      |
+                                   |------------------|      |
+                                   |  saved           |  <---/
+                                   |  r4-r12, lr pc   |
+                                   |------------------|
+                                   | coroutine local  |
+                                   |    variables     |
+                                   |__________________|
+```
