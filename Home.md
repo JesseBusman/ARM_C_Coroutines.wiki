@@ -8,8 +8,6 @@
 
 - Caller can pass data to coroutine, and coroutine can pass data back to caller.
 
-- Coroutines can safely use `return` statements
-
 - Can be used as non-preemptive multithreading, step-by-step function execution, functional programming, or however you want to use it.
 
 - Sub-coroutine can yield value towards its parent coroutine's caller, instead of to its parent coroutine. This is not recommended because it's pretty much the definition of spaghetti code. Almost no other coroutine implementations have this option available.
@@ -22,6 +20,8 @@
 - Only tested on ARMv7 Thumb-2
 
 - You must manually configure stack size when starting a new coroutine
+
+- Coroutines cannot safely use `return;` statements, they must use `return co;` (where `co` is the `Coroutine*`) or call the CoReturn function.
 
 
 ## Speed
